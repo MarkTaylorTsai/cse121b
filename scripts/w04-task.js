@@ -1,66 +1,73 @@
-/* LESSON 3 - Programming Tasks */
+// @ts-check
+/* W04: Objects - biography page */
 
-/* Profile Object  */
-let myProfile = {
-    name: 'Mark Tsai',
-    photo : '/cse121b/images/59379.jpg',
-    favoriteFoods : [
-        'Hot Pot',
-        'Steak'
+/**
+ * @typedef {object} PlaceLived
+ * @property {string} place
+ * @property {string} length
+ */
+
+export const myProfile = {
+    name: "Mark Tsai",
+    photo: "images/59379.jpg",
+    favoriteFoods: ["Hot Pot", "Steak"],
+    hobbies: ["Coding", "Watching movies", "Learning English"],
+    /** @type {PlaceLived[]} */
+    placesLived: [
+        { place: "New Taipei City", length: "20 years" },
+        { place: "Yunlin County", length: "3 months" },
+        { place: "Australia", length: "10 months" },
     ],
-    hobbies : ['Coding', 'Watching movies', 'Learning English'],
-    placesLived : []
+};
+
+/**
+ * Renders a profile into the W04 page.
+ * @param {Document} doc
+ * @param {typeof myProfile} profile
+ */
+export function renderProfile(doc, profile) {
+    const name = doc.querySelector("#name");
+    if (name) name.textContent = profile.name;
+
+    /** @type {HTMLImageElement | null} */
+    const photo = doc.querySelector("#photo");
+    if (photo) {
+        photo.src = profile.photo;
+        photo.alt = `Profile picture of ${profile.name}`;
+    }
+
+    /**
+     * @param {string} selector
+     * @param {string[]} items
+     */
+    const fillList = (selector, items) => {
+        const list = doc.querySelector(selector);
+        if (!list) return;
+        list.replaceChildren(
+            ...items.map((text) => {
+                const li = doc.createElement("li");
+                li.textContent = text;
+                return li;
+            }),
+        );
+    };
+    fillList("#favorite-foods", profile.favoriteFoods);
+    fillList("#hobbies", profile.hobbies);
+
+    const places = doc.querySelector("#places-lived");
+    if (places) {
+        places.replaceChildren(
+            ...profile.placesLived.flatMap(({ place, length }) => {
+                const dt = doc.createElement("dt");
+                dt.textContent = place;
+                const dd = doc.createElement("dd");
+                dd.textContent = length;
+                return [dt, dd];
+            }),
+        );
+    }
 }
 
-
-
-/* Populate Profile Object with placesLive objects */
-myProfile.placesLived.push(
-    {
-        place: 'New Taipei City',
-        length: '20 years'
-    },
-    {
-        place: 'YunLin County',
-        length: '3 months'
-    },
-    {
-        place: 'Australia',
-        length: '10 months'
-    }
-)
-
-/* DOM Manipulation - Output */
-/* Name */
-document.querySelector('#name').textContent = myProfile.name
-
-/* Photo with attributes */
-document.querySelector('#photo').src = myProfile.photo
-
-/* Favorite Foods List*/
-myProfile.favoriteFoods.forEach(food => {
-    let li = document.createElement('li')
-    li.textContent = food
-    document.querySelector('#favorite-foods').appendChild(li)
-})
-
-/* Hobbies List */
-myProfile.hobbies.forEach(hobby => {
-    let li = document.createElement('li')
-    li.textContent = hobby
-    document.querySelector('#hobbies').appendChild(li)
-})
-
-/* Places Lived DataList */
-myProfile.placesLived.forEach(placeInfo => {
-    let dt = document.createElement('dt')
-    dt.textContent = placeInfo.place
-    let dd = document.createElement('dd')
-    dd.textContent = placeInfo.length
-
-    let dl = document.querySelector('#places-lived')
-
-    dl.appendChild(dt)
-    dl.appendChild(dd)
-})
-
+if (typeof document !== "undefined" && document.querySelector("#places-lived")) {
+    renderProfile(document, myProfile);
+}

@@ -1,10 +1,12 @@
-// copyright year
-document.querySelector('#year').textContent = new Date().getFullYear();
+// @ts-check
+/** Shared page behaviour: copyright year and the small-screen menu toggle. */
 
-// toggle menu in small view
-const toggleMenu = () => {
-    document.querySelector('#menu').classList.toggle('open');
-}
+const year = document.querySelector("#year");
+if (year) year.textContent = String(new Date().getFullYear());
 
-document.querySelector('#toggleMenu').addEventListener('click', toggleMenu);
-
+const menu = document.querySelector("#menu");
+const toggle = document.querySelector("#toggleMenu");
+toggle?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("open") ?? false;
+    toggle.setAttribute("aria-expanded", String(open));
+});

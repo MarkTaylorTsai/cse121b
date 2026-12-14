@@ -1,91 +1,68 @@
-/* LESSON 3 - Programming Tasks */
+// @ts-check
+/* W03: Functions, decision structures and array methods */
+import {
+    add,
+    subtract,
+    multiply,
+    divide,
+    totalDue,
+    formatCurrency,
+    odds,
+    evens,
+    sum,
+    timesTwo,
+    parseNumber,
+} from "./lib/calculator.js";
 
-/* FUNCTIONS */
-/* Function Definition - Add Numbers */
-function add(number1, number2){
-    return number1 + number2
+/**
+ * @param {string} selector
+ * @returns {HTMLInputElement}
+ */
+const input = (selector) => /** @type {HTMLInputElement} */ (document.querySelector(selector));
+
+/**
+ * @param {string} selector
+ * @returns {HTMLElement}
+ */
+const element = (selector) => /** @type {HTMLElement} */ (document.querySelector(selector));
+
+/**
+ * Wires a button to read two fields, apply `operation` and write the result.
+ * @param {string} button
+ * @param {string} first
+ * @param {string} second
+ * @param {string} output
+ * @param {(a: number, b: number) => number} operation
+ */
+function wire(button, first, second, output, operation) {
+    element(button).addEventListener("click", () => {
+        const a = parseNumber(input(first).value);
+        const b = parseNumber(input(second).value);
+        const result = operation(a, b);
+        input(output).value = Number.isFinite(result) ? String(result) : "Enter valid numbers";
+    });
 }
 
-function addNumbers(){
+/* Function declaration, expression, arrow function and "open" use */
+wire("#addNumbers", "#add1", "#add2", "#sum", add);
+wire("#subtractNumbers", "#subtract1", "#subtract2", "#difference", subtract);
+wire("#multiplyNumbers", "#factor1", "#factor2", "#product", multiply);
+wire("#divideNumbers", "#dividend", "#divisor", "#quotient", divide);
 
-    let addNumber1 = Number(document.querySelector('#add1').value)
-    let addNumber2 = Number(document.querySelector('#add2').value)
+/* Decision structure: member discount */
+element("#getTotal").addEventListener("click", () => {
+    const subtotal = parseNumber(input("#subtotal").value);
+    const isMember = input("#member").checked;
+    element("#total").textContent = formatCurrency(totalDue(subtotal, isMember));
+});
 
-    document.querySelector('#sum').value = add(addNumber1, addNumber2)
-}
+/* Array methods */
+const numbersArray = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+const doubled = timesTwo(numbersArray);
 
-document.querySelector('#addNumbers').addEventListener('click', addNumbers)
-/* Function Expression - Subtract Numbers */
-const subtract = function (number1, number2){
-    return number1 - number2
-}
-
-const subtractNumbers = function(){
-
-    let subtractNumber1 = Number(document.querySelector('#subtract1').value)
-    let subtractNumber2 = Number(document.querySelector('#subtract2').value)
-
-    document.querySelector('#difference').value = subtract(subtractNumber1, subtractNumber2)
-}
-
-document.querySelector('#subtractNumbers').addEventListener('click', subtractNumbers)
-
-/* Arrow Function - Multiply Numbers */
-const multiply = (number1, number2) => number1 * number2
-
-const multiplyNumbers = () => {
-
-    let factor1 = Number(document.querySelector('#factor1').value);
-    let factor2 = Number(document.querySelector('#factor2').value);
-
-    document.querySelector('#product').value = multiply(factor1, factor2);
-}
-
-document.querySelector('#multiplyNumbers').addEventListener('click', multiplyNumbers);
-/* Open Function Use - Divide Numbers */
-const divide = (number1, number2) => number1 / number2
-
-const divideNumbers = () => {
-
-    let Dividend = Number(document.querySelector('#dividend').value);
-    let divisor = Number(document.querySelector('#divisor').value);
-
-    document.querySelector('#quotient').value = divide(Dividend, divisor);
-}
-
-document.querySelector('#divideNumbers').addEventListener('click', divideNumbers);
-
-/* Decision Structure */
-function calculateTotalDue() {
-    let subtotal = parseFloat(document.querySelector('#subtotal').value);
-    const isMember = document.querySelector('#member').checked;
-  
-    if (isMember) {
-      subtotal *= 0.8; // Apply 20% discount
-    }
-  
-    document.querySelector('#total').textContent = `$${subtotal.toFixed(2)}`;
-  }
-document.querySelector('#getTotal').addEventListener('click', calculateTotalDue);
-
-/* ARRAY METHODS - Functional Programming */
-/* Output Source Array */
-let numbersArray = [1,2,3,4,5,6,7,8,9,10,11,12,13];
-document.querySelector('#array').innerHTML = `Numbers Array: ${numbersArray.join(', ')}`;
-
-/* Output Odds Only Array */
-document.querySelector('#odds').innerHTML = numbersArray.filter(number => number % 2 === 1);
-/* Output Evens Only Array */
-document.querySelector('#evens').innerHTML = numbersArray.filter(number => number % 2 === 0);
-/* Output Sum of Org. Array */
-document.querySelector('#sumOfArray').innerHTML = numbersArray.reduce((sum, number) => sum + number)
-
-/* Output Multiplied by 2 Array */
-let multiplied = document.querySelector('#multiplied').innerHTML
-multiplied = numbersArray.map(number => number * 2) 
-document.querySelector('#multiplied').innerHTML = `Source Array Times Two: ${multiplied}`
-
-/* Output Sum of Multiplied by 2 Array */
-sumOfDoubled = multiplied.reduce((accumulator, current) => accumulator + current, 0)
-
-document.querySelector('#sumOfMultiplied').innerHTML = `Sum of Source Array Times Two: ${sumOfDoubled}`
+element("#array").textContent = numbersArray.join(", ");
+element("#odds").textContent = odds(numbersArray).join(", ");
+element("#evens").textContent = evens(numbersArray).join(", ");
+element("#sumOfArray").textContent = String(sum(numbersArray));
+element("#multiplied").textContent = doubled.join(", ");
+element("#sumOfMultiplied").textContent = String(sum(doubled));

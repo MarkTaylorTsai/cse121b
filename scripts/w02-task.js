@@ -1,56 +1,41 @@
-/* W02-Task - Profile Home Page */
-const fullName = 'Mark Tsai'
-const currentYear = 2024
-const profilePicture = '/cse121b/images/59379.jpg'
+// @ts-check
+/* W02: Profile home page */
 
-const nameElement = document.getElementById('name')
-const yearElement = document.querySelector('#year')
-const imageElement = document.querySelector('picture img')
+const fullName = "Mark Tsai";
+const profilePicture = "images/59379.jpg";
+const favoriteFood = ["Hot pot", "Steak", "Sashimi"];
 
-nameElement.innerHTML = `<strong>${fullName}</strong>`
-imageElement.setAttribute('src', profilePicture)
+/** @type {HTMLElement | null} */
+const nameElement = document.querySelector("#name");
+/** @type {HTMLImageElement | null} */
+const imageElement = document.querySelector("picture img");
+/** @type {HTMLElement | null} */
+const foodElement = document.querySelector("#food");
 
-const favoriteFood = ['Hot pots', 'Stake', 'Sasimi']
+if (nameElement) {
+    const strong = document.createElement("strong");
+    strong.textContent = fullName;
+    nameElement.replaceChildren(strong);
+}
 
-const foodElement = document.getElementById('food')
-favoriteFood.forEach(food => {
-    foodElement.innerHTML += `${food}, `
-})
+if (imageElement) {
+    imageElement.src = profilePicture;
+    imageElement.alt = `Profile picture of ${fullName}`;
+}
 
-let anoFavFood = 'Curry'
-favoriteFood.push(anoFavFood) 
-foodElement.innerHTML += '<br>' + favoriteFood.join(', ') + '<br> '
+/** @param {string[]} foods */
+function addFoodLine(foods) {
+    if (!foodElement) return;
+    const line = document.createElement("p");
+    line.textContent = foods.join(", ");
+    foodElement.append(line);
+}
 
-favoriteFood.shift()
-foodElement.innerHTML += favoriteFood.join(', ') + '<br> '
-
-favoriteFood.pop()
-foodElement.innerHTML += favoriteFood.join(', ') + ''
-
-/* Step 1 - Setup type tasks - no code required */
-
-/* Step 2 - Variables */
-
-
-
-
-/* Step 3 - Element Variables */
-
-
-
-
-
-/* Step 4 - Adding Content */
-
-
-
-
-
-
-/* Step 5 - Array */
-
-
-
-
-
-
+// Show the array as it changes: original, after push, after shift, after pop
+addFoodLine(favoriteFood);
+favoriteFood.push("Curry");
+addFoodLine(favoriteFood);
+favoriteFood.shift();
+addFoodLine(favoriteFood);
+favoriteFood.pop();
+addFoodLine(favoriteFood);
