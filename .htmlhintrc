@@ -1,0 +1,19 @@
+{
+    "tagname-lowercase": true,
+    "attr-lowercase": true,
+    "attr-value-double-quotes": true,
+    "attr-no-duplication": true,
+    "doctype-first": true,
+    "doctype-html5": true,
+    "tag-pair": true,
+    "spec-char-escape": true,
+    "id-unique": true,
+    "src-not-empty": true,
+    "alt-require": true,
+    "html-lang-require": true,
+    "head-script-disabled": true,
+    "title-require": true,
+    "meta-charset-require": true,
+    "meta-viewport-require": true,
+    "input-requires-label": true
+}
